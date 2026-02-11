@@ -1,11 +1,9 @@
 {
-	"id": "local-rss",
-	"name": "Local RSS",
-	"version": "0.1.17",
+	"id": "feed-me",
+	"name": "Feed Me",
+	"version": "1.0.0",
 	"minAppVersion": "0.15.0",
-	"description": "Download RSS feed articles to local files.",
-	"author": "onikun94",
-	"authorUrl": "https://github.com/onikun94",
-	"fundingUrl": "https://ko-fi.com/shotovim",
+	"description": "Download RSS feed articles to local files with download tracking to prevent re-downloading removed articles.",
+	"author": "Travis Heldibridle",
 	"isDesktopOnly": false
 }

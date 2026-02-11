@@ -20,11 +20,30 @@ export class XmlNormalizer {
 	 * @param link Atomのlink要素
 	 * @returns 正規化されたURL
 	 */
-	static normalizeAtomLink(link: { href: string } | { $: { href: string } } | Array<{ href: string } | { $: { href: string } }> | undefined): string {
+	static normalizeAtomLink(link: { href: string } | { $: { href: string; rel?: string } } | Array<{ href: string } | { $: { href: string; rel?: string } }> | undefined): string {
 		if (!link) return '';
 
-		// 配列の場合は最初の要素を取得
-		const linkObj = Array.isArray(link) ? link[0] : link;
+		// If it's an array, prefer the 'alternate' link (the actual article URL)
+		if (Array.isArray(link)) {
+			// First try to find rel='alternate'
+			for (const l of link) {
+				if ('$' in l && l.$ && l.$.rel === 'alternate' && l.$.href) {
+					return l.$.href;
+				}
+			}
+			// Fall back to first link with an href
+			for (const l of link) {
+				if ('$' in l && l.$ && 'href' in l.$) {
+					return l.$.href || '';
+				}
+				if ('href' in l) {
+					return (l as { href: string }).href || '';
+				}
+			}
+			return '';
+		}
+
+		const linkObj = link;
 		if (!linkObj) return '';
 
 		// xml2js attributes format: { $: { href: "..." } }

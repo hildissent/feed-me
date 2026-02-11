@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-local-rss",
-	"version": "0.1.17",
-	"description": "Download RSS feed articles to local files in Obsidian",
+	"name": "obsidian-feed-me",
+	"version": "1.0.0",
+	"description": "Download RSS feed articles to local files with download tracking to prevent re-downloading removed articles.",
 	"main": "main.js",
 	"scripts": {
 		"dev": "node esbuild.config.mjs",
@@ -18,7 +18,7 @@
 		"local",
 		"download"
 	],
-	"author": "Local RSS Developer",
+	"author": "Travis Heldibridle",
 	"license": "MIT",
 	"devDependencies": {
 		"@types/node": "^16.11.6",

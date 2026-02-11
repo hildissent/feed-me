@@ -28,7 +28,8 @@ export default class LocalRssPlugin extends Plugin {
 			this.app.vault,
 			this.settings,
 			this.feedFetcher,
-			this.imageExtractor
+			this.imageExtractor,
+			this.saveSettings.bind(this)
 		);
 
 		this.addRibbonIcon('rss', t('updateRssFeeds'), (evt: MouseEvent) => {

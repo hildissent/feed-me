@@ -19,7 +19,8 @@ export class UpdateFeeds {
 		private vault: Vault,
 		private settings: LocalRssSettings,
 		private feedFetcher: FeedFetcher,
-		private imageExtractor: ImageExtractor
+		private imageExtractor: ImageExtractor,
+		private saveSettings?: () => Promise<void>
 	) {}
 
 	/**
@@ -45,6 +46,11 @@ export class UpdateFeeds {
 		}
 
 		new Notice(t('rssFeedUpdateCompleted'));
+
+		// Persist download registry
+		if (this.saveSettings) {
+			await this.saveSettings();
+		}
 	}
 
 	/**
@@ -210,8 +216,17 @@ export class UpdateFeeds {
 	 * RSSアイテムをMarkdownファイルとして保存
 	 */
 	private async saveRssItem(rssItem: RssItem, folderPath: string): Promise<void> {
+		// Check download registry first - skip if previously downloaded (even if file was removed)
+		if (rssItem.link && this.settings.downloadedArticles.includes(rssItem.link)) {
+			return;
+		}
+
 		// URLベースの重複チェック
 		if (rssItem.link && await this.isArticleAlreadySaved(rssItem.link, folderPath)) {
+			// File exists but wasn't in registry - add it now
+			if (rssItem.link && !this.settings.downloadedArticles.includes(rssItem.link)) {
+				this.settings.downloadedArticles.push(rssItem.link);
+			}
 			return; // 既に保存済みの記事はスキップ
 		}
 
@@ -224,7 +239,11 @@ export class UpdateFeeds {
 
 		const existingFile = this.vault.getAbstractFileByPath(fileName);
 		if (existingFile) {
-			return; // 既に存在する場合はスキップ
+			// File exists - register in download registry so it won't be re-downloaded if removed
+			if (rssItem.link && !this.settings.downloadedArticles.includes(rssItem.link)) {
+				this.settings.downloadedArticles.push(rssItem.link);
+			}
+			return;
 		}
 
 		const pubDate = new Date(rssItem.pubDate);
@@ -263,6 +282,11 @@ export class UpdateFeeds {
 		});
 
 		await this.vault.create(fileName, fileContent);
+
+		// Record in download registry so removed files won't be re-downloaded
+		if (rssItem.link && !this.settings.downloadedArticles.includes(rssItem.link)) {
+			this.settings.downloadedArticles.push(rssItem.link);
+		}
 	}
 
 	/**

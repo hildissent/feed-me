@@ -20,6 +20,7 @@ export interface LocalRssSettings {
 	autoDeleteDays: number;
 	autoDeleteTimeUnit: string;
 	autoDeleteBasedOn: string;
+	downloadedArticles: string[];
 }
 
 export const DEFAULT_SETTINGS: LocalRssSettings = {
@@ -36,5 +37,6 @@ export const DEFAULT_SETTINGS: LocalRssSettings = {
 	autoDeleteEnabled: false,
 	autoDeleteDays: 30,
 	autoDeleteTimeUnit: 'days',
-	autoDeleteBasedOn: 'saved'
+	autoDeleteBasedOn: 'saved',
+	downloadedArticles: []
 };

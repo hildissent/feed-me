@@ -1,102 +1,40 @@
-# Local RSS
+# Feed Me
 
-This plugin allows you to save articles from RSS feeds as local markdown files.
+An Obsidian plugin that downloads RSS/Atom feed articles as local markdown files.
 
-## Features
+Forked from [Local RSS](https://github.com/onikun94/obsidian-local-rss) by onikun94.
 
-- Fetch articles from RSS feeds and save them as markdown files
-- Manage multiple RSS feeds
-- Automatic periodic updates
-- Customizable file names and content templates
-- Front matter and tag support
+## Key Features
 
-## Usage
+- Download RSS and Atom feed articles as markdown files
+- Customizable templates for article content and filenames
+- Automatic periodic feed updates
+- Per-feed folders and enable/disable controls
+- Auto-delete old articles
+- Image extraction (from feeds and OGP)
+- **Download registry** — tracks all downloaded article URLs so that removed articles are not re-downloaded on subsequent updates
 
-1. Install and enable the plugin
-2. Configure the RSS folder in settings (default is "RSS")
-3. Click the "Add Feed" button to add a new feed
-4. Enter the feed name and URL (folder name is optional)
-5. Click the "Update Now" button to update the feed, or wait for automatic background updates
+## Download Registry
 
-### Commands
+The original Local RSS plugin determines whether to download an article by checking if a file with that title already exists in the feed folder. If you remove an article, it gets re-downloaded on the next update.
 
-- **Update RSS feeds**: Update all enabled RSS feeds
-- **Add RSS feed**: Add a new RSS feed
+Feed Me maintains a persistent registry of all downloaded article URLs in `data.json`. Once an article has been downloaded, its URL is recorded. Even if the file is later removed from the vault, the plugin will not re-download it.
 
-### Template Variables
+## Additional Fix
 
-You can use the following variables in file name and content templates:
+Feed Me also fixes Atom feed link extraction for Blogspot blogs. The original plugin would sometimes store comment feed URLs instead of actual article URLs. Feed Me correctly identifies the `rel="alternate"` link (the real article URL).
 
-#### Basic Information
-- `{{title}}`: Article title
-- `{{link}}`: Original article URL
-- `{{author}}`: Article author name
-- `{{content}}`: Full article content (HTML)
+## Building
 
-#### Date & Time
-- `{{publishedTime}}`: Publication date and time (YYYY-MM-DD HH:mm:ss format)
-- `{{savedTime}}`: Date and time when the article was saved to your vault
-
-#### Images
-- `{{image}}`: Article image URL (can be used in frontmatter or content)
-
-#### Description
-- `{{description}}`: Full article description/summary
-- `{{descriptionShort}}`: First 50 characters of the description
-
-#### Tags
-- `{{#tags}}`: Article categories formatted as hashtags (e.g., "#tech #news")
-
-#### Example Template (Default)
-```
----
-title: {{title}}
-link: {{link}}
-author: {{author}}
-publish_date: {{publishedTime}}
-saved_date: {{savedTime}}
-image: {{image}}
-tags: {{#tags}}
----
-
-![image]({{image}})
-
-{{content}}
+```bash
+pnpm install
+pnpm run build
 ```
 
-#### Advanced Examples
+## Installation
 
-**With description:**
-```
----
-title: {{title}}
-link: {{link}}
-author: {{author}}
-publish_date: {{publishedTime}}
-saved_date: {{savedTime}}
-image: {{image}}
-description: {{descriptionShort}}
-tags: {{#tags}}
----
+Copy `main.js`, `manifest.json`, and `styles.css` to your vault's `.obsidian/plugins/feed-me/` directory.
 
-![image]({{image}})
+## Credits
 
-{{content}}
-```
-
-**Note**: The `publish_date` and `saved_date` frontmatter keys are used by the auto-delete feature to determine which articles to remove.
-
-
-## Development
-
-- Clone this repository
-- Install dependencies with `npm i` or `yarn`
-- Start development mode with `npm run dev`
-
-## License
-
-[MIT](LICENSE)
-
-## Acknowledgments
-
-This plugin is inspired by the implementation of [joethei/obsidian-rss](https://github.com/joethei/obsidian-rss).
+Based on [Local RSS](https://github.com/onikun94/obsidian-local-rss) by onikun94, licensed under ISC.
