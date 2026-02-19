@@ -2,6 +2,8 @@
 
 An Obsidian plugin that downloads RSS/Atom feed articles as local markdown files.
 
+> **Warning:** This plugin was created for personal use and is not actively maintained or supported. The bulk of the code was written by AI (Claude by Anthropic). Use at your own risk.
+
 Forked from [Local RSS](https://github.com/onikun94/obsidian-local-rss) by onikun94.
 
 ## Key Features
