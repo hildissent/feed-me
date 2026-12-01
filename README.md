@@ -29,6 +29,7 @@ Feed Me also fixes Atom feed link extraction for Blogspot blogs. The original pl
 ## Building
 
 ```bash
+mise install   # Node and pnpm versions are pinned in mise.toml
 pnpm install
 pnpm run build
 ```
